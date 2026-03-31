@@ -1,0 +1,35 @@
+/*
+ * Project: Letter to Alphabet Position
+ * Description:
+ * Initializes serial, asks user for a lowercase letter,
+ * and prints its position in the alphabet (a=1, z=26)
+ */
+
+void setup() {
+  Serial.begin(115200);
+  while (!Serial) {
+    ; // wait for serial to connect
+  }
+
+  Serial.println("Enter a lowercase letter (a-z):");
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char input = Serial.read();
+
+    // Ignore newline / carriage return
+    if (input == '\n' || input == '\r') return;
+
+    if (input >= 'a' && input <= 'z') {
+      int position = input - 'a' + 1;
+
+      Serial.print("Position: ");
+      Serial.println(position);
+    } else {
+      Serial.println("Invalid input. Enter lowercase a-z only.");
+    }
+
+    Serial.println("\nEnter another letter:");
+  }
+}
