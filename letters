@@ -1,9 +1,3 @@
-/*
- * Project: Letter to Alphabet Position
- * Description:
- * Initializes serial, asks user for a lowercase letter,
- * and prints its position in the alphabet (a=1, z=26)
- */
 
 void setup() {
   Serial.begin(115200);
